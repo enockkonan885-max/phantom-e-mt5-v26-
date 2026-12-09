@@ -16,3 +16,16 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+
+· services : liste des services à déployer.
+· Un seul service est défini :
+  · type : web → c’est un service web.
+  · name : phantom-e-mt5-v26 → nom du service.
+  · runtime : node → environnement Node.js.
+  · plan : free → plan gratuit.
+  · buildCommand : npm install → commande de construction.
+  · startCommand : npm start → commande de démarrage.
+  · healthCheckPath : /api/mt5/health → chemin de vérification de santé.
+  · envVars : variables d’environnement.
+    · key : NODE_ENV
+    · value : production
