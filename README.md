@@ -5,3 +5,14 @@ trading app bot automatised
     console.log(`[Phantom E. Unified v26 Optimized] Actif sur http://0.0.0.0:${PORT}`);
 });
 {  "name": "phantom-e-mt5-unified-engine",  "version": "26.0.0",  "description": "Application unique unifiée Phantom E. MT5 3-en-1 v26 — Fiabilité renforcée (Retry + Circuit Breaker + File d'attente + Sync WS/REST + Reconnexion auto).",  "main": "app.js",  "scripts": {    "start": "node app.js"  },  "dependencies": {    "cors": "^2.8.5",    "express": "^4.18.2",    "ws": "^8.18.0"  }}
+services:
+  - type: web
+    name: phantom-e-mt5-v26
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/mt5/health
+    envVars:
+      - key: NODE_ENV
+        value: production
